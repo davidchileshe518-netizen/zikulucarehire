@@ -1,3 +1,27 @@
+const preloader = document.querySelector("#preloader");
+const hidePreloader = () => {
+  if (!preloader) return;
+  preloader.classList.add("is-hidden");
+  window.setTimeout(() => preloader.remove(), 500);
+};
+if (preloader) {
+  window.addEventListener("load", () => {
+    window.setTimeout(hidePreloader, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650);
+  });
+  window.setTimeout(hidePreloader, 2500);
+}
+
+const scrollProgress = document.querySelector("#scroll-progress-bar");
+const updateScrollProgress = () => {
+  if (!scrollProgress) return;
+  const height = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = height > 0 ? (window.scrollY / height) * 100 : 0;
+  scrollProgress.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+};
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+window.addEventListener("resize", updateScrollProgress);
+updateScrollProgress();
+
 const fleet = [
   { category: "PREMIUM SUV", name: "Toyota Land Cruiser Prado", seats: "7 seats", luggage: "Flexible luggage", transmission: "Automatic" },
   { category: "UTILITY", name: "Toyota Hilux", seats: "Double or single cab", luggage: "Utility load bed", transmission: "Transmission on request" },
